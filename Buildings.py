@@ -12,7 +12,7 @@ class Buildings:
     def add_building(self,building_type):
         self.building_types[building_type] += 1
     
-    def pool_building_cash(self):
+    def pool_building_cash(self,upgrades): #the upgrades var is only here because I implemented upgrades 1 way before releazing there is a way better way
         total = 0
         total += self.building_types["building1"] * self.building_cash_make["building1"]
         total += self.building_types["building2"] * self.building_cash_make["building2"]
@@ -22,7 +22,7 @@ class Buildings:
         return total
     
     def change_building_value(self,value,building_type):
-        self.building_cash_make[building_type] += value
+        self.building_cash_make[building_type] *= value
     
     def inflate_price(self,building_type):
         self.building_prices[building_type] *= 1.2
