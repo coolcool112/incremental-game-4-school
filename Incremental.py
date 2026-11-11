@@ -105,14 +105,17 @@ while running:
            wallet.debug_cash()
                 
     #set currency into motion
-    wallet.calculate_cash(building)
-    wallet.round_cash()
+    wallet.calculate_cash(building,upgrade)
 
     #autobuyers
     wallet.autobuy("building1",building,upgrade,"cash_upgrade3")
+    wallet.autobuy("building2",building,upgrade,"cash_upgrade5")
+    wallet.autobuy("building3",building,upgrade,"cash_upgrade6")
+    wallet.autobuy("building4",building,upgrade,"cash_upgrade6")
+    wallet.autobuy("building5",building,upgrade,"cash_upgrade8")
 
     #text for all flexible texts i.e those attached to variables
-    cash_count = font.render(wallet.get_cash()+"$ " +wallet.get_cash_per_second(building)+ " cash per second(cps)",True,"black")
+    cash_count = font.render(wallet.get_cash()+"$ " +wallet.get_cash_per_second(building,upgrade)+ " cash per second(cps)",True,"black")
 
     #for buildings tab
     #should replace the temp names once layer 1 is done
