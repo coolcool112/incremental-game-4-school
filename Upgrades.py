@@ -19,5 +19,5 @@ class Upgrades:
     def buy(self,upgrade):
         self.cash_upgrade_list[upgrade] = True
 
-    # def change_building_profit(self,building,upgrade_type):
-    #     building.building_value()
+    def change_building_profit(self,building,building_type,value):
+        building.change_building_value(value,building_type)
