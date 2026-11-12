@@ -16,6 +16,11 @@ upgrade = Upgrades()
 tab = 0 #determines which screen on the right is seen
 prestigeLayer = 0 #determines what buttons is seen relates to the highest progress user has
 
+#for cash mults to make sure they don't apply twice
+cash_mult1 = False
+cash_mult2 = False
+cash_mult3 = False
+
 font = pygame.font.SysFont('Corbel',35)#please change these fonts
 smallfont = pygame.font.SysFont('forte',20)
 upgradeFont = pygame.font.SysFont('century',10)
@@ -30,7 +35,7 @@ explain_building_buy=smallfont.render("Buy buildings",True,"black")
 
 #upgrade text (cash)
 upgrade1_cash=upgradeFont.render("Multiplies all cash gain by 1.2",True,"black")
-upgrade2_cash=upgradeFont.render("Multiplies cash by itself (softcaped)",True,"black")
+upgrade2_cash=upgradeFont.render("All buildings are 20% cheaper",True,"black")
 upgrade3_cash=upgradeFont.render("Autobuys houses",True,"black")
 upgrade4_cash=upgradeFont.render("Houses and shops make 5 times as much",True,"black")
 upgrade5_cash=upgradeFont.render("Autobuys shops",True,"black")
@@ -105,7 +110,7 @@ while running:
            wallet.debug_cash()
                 
     #set currency into motion
-    wallet.calculate_cash(building,upgrade)
+    wallet.calculate_cash(building)
 
     #autobuyers
     wallet.autobuy("building1",building,upgrade,"cash_upgrade3")
@@ -114,8 +119,32 @@ while running:
     wallet.autobuy("building4",building,upgrade,"cash_upgrade6")
     wallet.autobuy("building5",building,upgrade,"cash_upgrade8")
 
+    #upgrade processing
+    if upgrade.get_cash_upgrade("cash_upgrade1") == True and cash_mult1 == False:
+        upgrade.change_building_profit(building,"building1",1.2)
+        upgrade.change_building_profit(building,"building2",1.2)
+        upgrade.change_building_profit(building,"building3",1.2)
+        upgrade.change_building_profit(building,"building4",1.2)
+        upgrade.change_building_profit(building,"building5",1.2)
+        cash_mult1 = True
+    
+    if upgrade.get_cash_upgrade("cash_upgrade4") == True and cash_mult2 == False:
+        upgrade.change_building_profit(building,"building1",5)
+        upgrade.change_building_profit(building,"building2",5)
+        cash_mult2 = True
+
+    if upgrade.get_cash_upgrade("cash_upgrade7") == True and cash_mult3 == False:
+        upgrade.change_building_profit(building,"building1",1.2)
+        upgrade.change_building_profit(building,"building2",1.2)
+        upgrade.change_building_profit(building,"building3",1.2)
+        upgrade.change_building_profit(building,"building4",1.2)
+        upgrade.change_building_profit(building,"building5",1.2)
+        cash_mult3 = True
+
+
+
     #text for all flexible texts i.e those attached to variables
-    cash_count = font.render(wallet.get_cash()+"$ " +wallet.get_cash_per_second(building,upgrade)+ " cash per second(cps)",True,"black")
+    cash_count = font.render(wallet.get_cash()+"$ " +wallet.get_cash_per_second(building)+ " cash per second(cps)",True,"black")
 
     #for buildings tab
     #should replace the temp names once layer 1 is done
@@ -230,7 +259,7 @@ while running:
         pygame.draw.circle(screen,"blue",(170,260),30)
         pygame.draw.circle(screen,"blue",(280,260),30)
         pygame.draw.circle(screen,"blue",(60,360),30)
-    
+
     #lines connecting tree buttons
     pygame.draw.rect(screen,"black",(149,160,43,5))
 
