@@ -14,17 +14,8 @@ class Wallet:
     def get_raw_cash(self):
         return self.cash
 
-    def calculate_cash(self,building_object,upgrades):#this is prob gonna be reset back to orginial version
-        total_mult=1
-        if upgrades.cash_upgrade_list["cash_upgrade1"]==True:
-            total_mult *= 1.2
-            if upgrades.cash_upgrade_list["cash_upgrade7"] == True:
-                total_mult *= 1.2
-                self.cash += building_object.pool_building_cash(upgrades)/60*total_mult
-                return
-            self.cash += building_object.pool_building_cash(upgrades)/60*total_mult
-            return
-        self.cash += building_object.pool_building_cash(upgrades)/60*total_mult        
+    def calculate_cash(self,building_object):#reset back to orginal uprade wont do anything
+        self.cash += building_object.pool_building_cash()/60       
 
     def round_cash(self):
         return round(self.cash)
@@ -48,20 +39,8 @@ class Wallet:
                 return
         
 
-    def get_cash_per_second(self,building_object,upgrades): #I hated every second of reworking this, just released this is probably for nothing I hate myslef oh my god
-        total_mult=1
-        money = building_object.pool_building_cash(upgrades)
-        if upgrades.cash_upgrade_list["cash_upgrade1"]==True:
-            total_mult *= 1.2
-            if upgrades.cash_upgrade_list["cash_upgrade7"] == True:
-                total_mult *= 1.2
-                money *= total_mult
-                round(money)
-                return str(money)
-            money *= total_mult
-            round(money)
-            return str(money) 
-        round(money)
+    def get_cash_per_second(self,building_object): #I hated every second of reworking this, just released this is probably for nothing I hate myslef oh my god
+        money = building_object.pool_building_cash()#it was for nothing
         return str(money)
     
     def debug_cash(self):
