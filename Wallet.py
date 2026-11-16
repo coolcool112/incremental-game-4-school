@@ -44,7 +44,7 @@ class Wallet:
         return str(money)
     
     def debug_cash(self):
-        self.cash+=1000
+        self.cash+=10000
     
     def buy_upgrade(self,upgrade,upgrade_buy):
         if upgrade.get_cash_upgrade(upgrade_buy)==True:
