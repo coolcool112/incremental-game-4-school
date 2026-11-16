@@ -21,6 +21,10 @@ cash_mult1 = False
 cash_mult2 = False
 cash_mult3 = False
 
+#price mults
+price_mult1 = False
+
+
 font = pygame.font.SysFont('Corbel',35)#please change these fonts
 smallfont = pygame.font.SysFont('forte',20)
 upgradeFont = pygame.font.SysFont('century',10)
@@ -28,6 +32,7 @@ upgradeFont = pygame.font.SysFont('century',10)
 #caption list for tree buttons
 caption1=font.render('Bu',True,"black")
 caption2=font.render("Up",True,"black")
+caption3=font.render("Pr",True,"black")
 
 #explaination text
 explain_building_count=smallfont.render("Building count",True,"black")
@@ -69,6 +74,9 @@ while running:
                 tab = 0
             if 190 <= mouse[0] <= 250 and 130 <= mouse[1]<=190:
                 tab = 1
+            if 30 <= mouse[0]<=90 and 230 <= mouse[1] <=290:
+                tab =2
+            
         
         if tab == 0: # for building tab only
             if event.type == pygame.MOUSEBUTTONDOWN:
@@ -128,6 +136,14 @@ while running:
         upgrade.change_building_profit(building,"building5",1.2)
         cash_mult1 = True
     
+    if upgrade.get_cash_upgrade("cash_upgrade2") == True and price_mult1 == False:
+        upgrade.change_building_cost(building,"building1",5)
+        upgrade.change_building_cost(building,"building2",5)
+        upgrade.change_building_cost(building,"building3",5)
+        upgrade.change_building_cost(building,"building4",5)
+        upgrade.change_building_cost(building,"building5",5)
+        price_mult1 = True
+
     if upgrade.get_cash_upgrade("cash_upgrade4") == True and cash_mult2 == False:
         upgrade.change_building_profit(building,"building1",5)
         upgrade.change_building_profit(building,"building2",5)
@@ -140,7 +156,8 @@ while running:
         upgrade.change_building_profit(building,"building4",1.2)
         upgrade.change_building_profit(building,"building5",1.2)
         cash_mult3 = True
-
+    if upgrade.get_cash_upgrade("cash_upgrade9")==True:
+        prestigeLayer = 1
 
 
     #text for all flexible texts i.e those attached to variables
@@ -170,21 +187,21 @@ while running:
 
     #right tab buttons go here
     if tab == 0: #buttons for buildings
-        pygame.draw.rect(screen,"red",[350,0,1000,1000]) #right tab screen
+        pygame.draw.rect(screen,"darkolivegreen3",[350,0,1000,1000]) #right tab screen
 
         screen.blit(cash_count,(700,100))
 
-        pygame.draw.rect(screen,"green",[700,300,500,50])#buy buttons
-        pygame.draw.rect(screen,"green",(700,360,500,50))
-        pygame.draw.rect(screen,"green",(700,420,500,50))
-        pygame.draw.rect(screen,"green",(700,480,500,50))
-        pygame.draw.rect(screen,"green",(700,540,500,50))
+        pygame.draw.rect(screen,"darkolivegreen1",[700,300,500,50])#buy buttons
+        pygame.draw.rect(screen,"darkolivegreen1",(700,360,500,50))
+        pygame.draw.rect(screen,"darkolivegreen1",(700,420,500,50))
+        pygame.draw.rect(screen,"darkolivegreen1",(700,480,500,50))
+        pygame.draw.rect(screen,"darkolivegreen1",(700,540,500,50))
 
-        pygame.draw.rect(screen,"darkgoldenrod4",(600,300,90,50))#building count ui
-        pygame.draw.rect(screen,"darkgoldenrod4",(600,360,90,50))
-        pygame.draw.rect(screen,"darkgoldenrod4",(600,420,90,50))
-        pygame.draw.rect(screen,"darkgoldenrod4",(600,480,90,50))
-        pygame.draw.rect(screen,"darkgoldenrod4",(600,540,90,50))
+        pygame.draw.rect(screen,"darkseagreen3",(600,300,90,50))#building count ui
+        pygame.draw.rect(screen,"darkseagreen3",(600,360,90,50))
+        pygame.draw.rect(screen,"darkseagreen3",(600,420,90,50))
+        pygame.draw.rect(screen,"darkseagreen3",(600,480,90,50))
+        pygame.draw.rect(screen,"darkseagreen3",(600,540,90,50))
 
         #explaination text for buildings
         screen.blit(explain_building_count,(600,270))
@@ -205,19 +222,19 @@ while running:
         screen.blit(building5_count_text,(640,550))
 
     if tab == 1: # buttons for upgrades
-        pygame.draw.rect(screen,"coral2",[350,0,1000,1000]) #right tab screen
+        pygame.draw.rect(screen,"lightgreen",[350,0,1000,1000]) #right tab screen
 
         screen.blit(cash_count,(700,100))
 
-        pygame.draw.rect(screen,"cornflowerblue",(500,300,150,70))#upgrade buttons
-        pygame.draw.rect(screen,"cornflowerblue",(660,300,150,70))
-        pygame.draw.rect(screen,"cornflowerblue",(820,300,150,70))
-        pygame.draw.rect(screen,"cornflowerblue",(980,300,150,70))
-        pygame.draw.rect(screen,"cornflowerblue",(500,380,150,70))
-        pygame.draw.rect(screen,"cornflowerblue",(660,380,150,70))
-        pygame.draw.rect(screen,"cornflowerblue",(820,380,150,70))
-        pygame.draw.rect(screen,"cornflowerblue",(980,380,150,70))
-        pygame.draw.rect(screen,"cornflowerblue",(740,460,150,70))
+        pygame.draw.rect(screen,"lightskyblue2",(500,300,150,70))#upgrade buttons
+        pygame.draw.rect(screen,"lightskyblue2",(660,300,150,70))
+        pygame.draw.rect(screen,"lightskyblue2",(820,300,150,70))
+        pygame.draw.rect(screen,"lightskyblue2",(980,300,150,70))
+        pygame.draw.rect(screen,"lightskyblue2",(500,380,150,70))
+        pygame.draw.rect(screen,"lightskyblue2",(660,380,150,70))
+        pygame.draw.rect(screen,"lightskyblue2",(820,380,150,70))
+        pygame.draw.rect(screen,"lightskyblue2",(980,380,150,70))
+        pygame.draw.rect(screen,"lightskyblue2",(740,460,150,70))
 
         #upgrade text
         screen.blit(upgrade1_cash,(500,325))
@@ -241,23 +258,32 @@ while running:
         screen.blit(upgrade8_cash_price,(980,430))
         screen.blit(upgrade9_cash_price,(740,510))
 
+    if tab == 2:
+        pygame.draw.rect(screen,"lightskyblue2",[350,0,1000,1000])
+
     #tree buttons here button formatting should be button first then txt
-    if 90 <= mouse[0] <= 150 and 130 <= mouse[1] <= 190: #colors are temp replace later
-        pygame.draw.circle(screen,"red",(120,160),30)
+    if 90 <= mouse[0] <= 150 and 130 <= mouse[1] <= 190: 
+        pygame.draw.circle(screen,"chartreuse3",(120,160),30)
     else:
-        pygame.draw.circle(screen,"blue",(120,160),30)#changes color if mouse is on button
+        pygame.draw.circle(screen,"chartreuse2",(120,160),30)#changes color if mouse is on button
     screen.blit(caption1,(100,145))
 
     if 190 <= mouse[0] <= 250 and 130 <= mouse[1]<= 190:
-        pygame.draw.circle(screen,"red",(220,160),30)
+        pygame.draw.circle(screen,"mediumseagreen",(220,160),30)
     else:    
-        pygame.draw.circle(screen,"blue",(220,160),30)
+        pygame.draw.circle(screen,"lightgreen",(220,160),30)
     screen.blit(caption2,(200,145))
 
-    if prestigeLayer >= 1: #doesn't exist yet so these buttons will just chill here for a bit
-        pygame.draw.circle(screen,"blue",(60,260),30)
+    if prestigeLayer >= 1: #prestige layer 1 & 1.5 are part of the same layer I just don't want to overwhelm the player
+        if 30 <= mouse[0]<=90 and 230 <= mouse[1] <=290:
+            pygame.draw.circle(screen,"red",(60,260),30)
+        else:
+            pygame.draw.circle(screen,"blue",(60,260),30)
+
+    if prestigeLayer >=1.5:
         pygame.draw.circle(screen,"blue",(170,260),30)
         pygame.draw.circle(screen,"blue",(280,260),30)
+    if prestigeLayer >= 2: #doesn't exist yet so these buttons will just chill here for a bit
         pygame.draw.circle(screen,"blue",(60,360),30)
 
     #lines connecting tree buttons
@@ -274,9 +300,7 @@ pygame.quit()
 
 
 
-#to do/problem list
-#colors fucking suck so much dude
-#upgrades is not done
+#to do/problem list 
 #finish buttons for 1st layer
 #make fonts better
 #add text explaining what to do
