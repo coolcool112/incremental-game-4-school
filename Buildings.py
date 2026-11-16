@@ -35,7 +35,7 @@ class Buildings:
         return str(self.building_types[building_type])
     
     def get_building_profit(self,builing_type):
-        return str(self.building_cash_make[builing_type])
+        return str(round(self.building_cash_make[builing_type]))
 
     def change_building_price(self,buillding_type,value):
-        pass
+        self.building_prices[buillding_type] -= round(self.building_prices[buillding_type]/value)
