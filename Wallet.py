@@ -3,7 +3,8 @@ from Buildings import *
 from Upgrades import *
 class Wallet:
     cash=1
-    timer = time.perf_counter #might be useful later maybe WE LOVE DELETING CODE (how has this happened twice???)
+    prestige_points = 0
+
     def __init__(self):
         pass
     
@@ -40,7 +41,7 @@ class Wallet:
         
 
     def get_cash_per_second(self,building_object): #I hated every second of reworking this, just released this is probably for nothing I hate myslef oh my god
-        money = building_object.pool_building_cash()#it was for nothing
+        money = round(building_object.pool_building_cash())#it was for nothing
         return str(money)
     
     def debug_cash(self):
@@ -55,5 +56,11 @@ class Wallet:
                 upgrade.buy(upgrade_buy)
             else:
                 return
-        
-        
+    
+    def prestige(self,upgrade,buildings):
+        money = self.cash
+        self.cash = 0
+        money -= 2000000
+        self.prestige_points += 1 + round(money/150000)
+        upgrade.reset_cash_upgrades()
+        buildings.reset_buildings()
