@@ -2,6 +2,7 @@ from Wallet import *
 from Buildings import *
 from Upgrades import *
 import pygame
+import os
 #things that are needed for pygame to work in general
 pygame.init()
 screen = pygame.display.set_mode((1280,720))
@@ -24,10 +25,12 @@ cash_mult3 = False
 #price mults
 price_mult1 = False
 
+#prestige layers
+prestigeDone = False
 
 font = pygame.font.SysFont('Corbel',35)#please change these fonts
-smallfont = pygame.font.SysFont('forte',20)
-upgradeFont = pygame.font.SysFont('century',10)
+smallfont = pygame.font.Font('./fonts/PixelifySans-Medium.ttf',19)
+upgradeFont = pygame.font.Font('./fonts/PixelifySans-Medium.ttf',10)
 
 #caption list for tree buttons
 caption1=font.render('Bu',True,"black")
@@ -156,8 +159,10 @@ while running:
         upgrade.change_building_profit(building,"building4",1.2)
         upgrade.change_building_profit(building,"building5",1.2)
         cash_mult3 = True
-    if upgrade.get_cash_upgrade("cash_upgrade9")==True:
+    
+    if upgrade.get_cash_upgrade("cash_upgrade9")==True and prestigeDone == False:
         prestigeLayer = 1
+        prestigeDone == True
 
 
     #text for all flexible texts i.e those attached to variables
@@ -258,8 +263,8 @@ while running:
         screen.blit(upgrade8_cash_price,(980,430))
         screen.blit(upgrade9_cash_price,(740,510))
 
-    if tab == 2:
-        pygame.draw.rect(screen,"lightskyblue2",[350,0,1000,1000])
+    if tab == 2: #prestige tab
+        pygame.draw.rect(screen,"cyan3",[350,0,1000,1000])
 
     #tree buttons here button formatting should be button first then txt
     if 90 <= mouse[0] <= 150 and 130 <= mouse[1] <= 190: 
@@ -276,9 +281,9 @@ while running:
 
     if prestigeLayer >= 1: #prestige layer 1 & 1.5 are part of the same layer I just don't want to overwhelm the player
         if 30 <= mouse[0]<=90 and 230 <= mouse[1] <=290:
-            pygame.draw.circle(screen,"red",(60,260),30)
+            pygame.draw.circle(screen,"cyan4",(60,260),30)
         else:
-            pygame.draw.circle(screen,"blue",(60,260),30)
+            pygame.draw.circle(screen,"cyan3",(60,260),30)
 
     if prestigeLayer >=1.5:
         pygame.draw.circle(screen,"blue",(170,260),30)
