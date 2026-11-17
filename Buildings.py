@@ -39,3 +39,15 @@ class Buildings:
 
     def change_building_price(self,buillding_type,value):
         self.building_prices[buillding_type] -= round(self.building_prices[buillding_type]/value)
+    
+    def reset_buildings(self):
+        self.building_cash_make["building1"] = 1
+        self.building_cash_make["building2"] = 5
+        self.building_cash_make["building3"] = 30
+        self.building_cash_make["building4"] = 100
+        self.building_cash_make["building5"] = 1000
+        self.building_types["building1"] = 0
+        self.building_types["building2"] = 0
+        self.building_types["building3"] = 0
+        self.building_types["building4"] = 0
+        self.building_types["building5"] = 0
