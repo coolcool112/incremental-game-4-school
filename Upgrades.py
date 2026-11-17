@@ -31,3 +31,10 @@ class Upgrades:
 
     def change_building_cost(self,building,building_type,value):
         building.change_building_price(building_type,value)
+    
+    def reset_cash_upgrades(self):
+        self.cash_upgrade_list["cash_upgrade1"] = False
+        self.cash_upgrade_list["cash_upgrade2"] = False
+        self.cash_upgrade_list["cash_upgrade3"] = False
+        self.cash_upgrade_list["cash_upgrade4"] = False
+        self.cash_upgrade_list["cash_upgrade5"] = False
