@@ -4,6 +4,7 @@ from Upgrades import *
 class Wallet:
     cash=1
     prestige_points = 0
+    leaves = 0
 
     def __init__(self):
         pass
@@ -15,7 +16,7 @@ class Wallet:
     def get_raw_cash(self):
         return self.cash
 
-    def calculate_cash(self,building_object):#reset back to orginal uprade wont do anything
+    def calculate_cash(self,building_object):
         self.cash += building_object.pool_building_cash()/60       
 
     def round_cash(self):
@@ -40,8 +41,8 @@ class Wallet:
                 return
         
 
-    def get_cash_per_second(self,building_object): #I hated every second of reworking this, just released this is probably for nothing I hate myslef oh my god
-        money = round(building_object.pool_building_cash())#it was for nothing
+    def get_cash_per_second(self,building_object): 
+        money = round(building_object.pool_building_cash())
         return str(money)
     
     def debug_cash(self):
@@ -58,9 +59,40 @@ class Wallet:
                 return
     
     def prestige(self,upgrade,buildings):
+        if self.cash < 2000000:
+            return
         money = self.cash
-        self.cash = 0
+        self.cash = 1
         money -= 2000000
         self.prestige_points += 1 + round(money/150000)
         upgrade.reset_cash_upgrades()
         buildings.reset_buildings()
+    
+    def get_prestige_points(self):
+        fake =str(round(self.prestige_points))
+        return fake
+    
+    def get_raw_prestige_points(self):
+        return self.prestige_points
+
+    def buy_prestige_upgrade(self,upgrade,upgrade_buy):
+        if upgrade.get_prestige_upgrade(upgrade_buy)==True:
+            print("correctly returned")
+            return
+        else:
+            if self.get_raw_prestige_points() >= upgrade.prestige_upgrade_costs[upgrade_buy]:
+                self.prestige_points -= upgrade.prestige_upgrade_costs[upgrade_buy]
+                upgrade.buy_prestige(upgrade_buy)
+                print("bought upgrade atleast")
+                print(upgrade.get_prestige_upgrade(upgrade_buy))
+            else:
+                return
+    
+    def predict_prestige_profit(self):
+        if self.cash < 2000000:
+            return "0"
+        money = self.cash
+        money -= 2000000
+        fake_prestige = 0
+        fake_prestige += 1 + round(money/150000)
+        return str(fake_prestige)
