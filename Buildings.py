@@ -4,6 +4,9 @@ class Buildings:
     building_cash_make = {"building1":1,"building2":5,"building3":30,"building4":100,"building5":1000}
     building_prices = {"building1":1,"building2":50,"building3":550,"building4":2000,"building5":15000}
     
+    #yeahyeah I know that trees aren't buildings but they use similar systems so close enough
+    tree_prices = {"production":10,"cap":50}
+
     def __init__(self):
         pass
     
@@ -33,7 +36,7 @@ class Buildings:
     
     def get_building_count(self,building_type):
         return str(self.building_types[building_type])
-    
+      
     def get_building_profit(self,builing_type):
         return str(round(self.building_cash_make[builing_type]))
 
@@ -51,3 +54,11 @@ class Buildings:
         self.building_types["building3"] = 0
         self.building_types["building4"] = 0
         self.building_types["building5"] = 0
+        self.building_prices["building1"]=1
+        self.building_prices["building2"]=50
+        self.building_prices["building3"]=550
+        self.building_prices["building4"]=2000
+        self.building_prices["building5"]=15000
+
+    def inflate_tree_price(self,tree_type):
+        self.tree_prices[tree_type] *= 1.2
