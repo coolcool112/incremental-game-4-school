@@ -73,13 +73,19 @@ upgrade7_presitge_price = upgradeFont.render("1500p",True,"black")
 
 #upgrade text (leaves)
 upgrade1_tree = upgradeFont.render("Skyscraper profits are doubled",True,"black")
-upgrade2_tree = upgradeFont.render("",True,"black")
-upgrade3_tree = upgradeFont.render("Double cash gain",True,"black")
+upgrade2_tree = upgradeFont.render("Double cash gain",True,"black")
+upgrade3_tree = upgradeFont.render("Quadruple leaf gain",True,"black")
 upgrade4_tree = upgradeFont.render("Autobuy tree cap",True,"black")
-upgrade5_tree = upgradeFont.render("",True,"black")
+upgrade5_tree = upgradeFont.render("Unlock challenges 4-6",True,"black")
 upgrade6_tree = upgradeFont.render("5% of prestige points are autmatically gained",True,"black")
 upgrade7_tree = upgradeFont.render("Boost mall profits by 4",True,"black")
-upgrade8_tree = upgradeFont.render("",True,"black")
+upgrade8_tree = upgradeFont.render("Unlock challenge 7",True,"black")
+
+#explaination text
+
+
+#prestige_explain = smallfont.render("Prestige and reset all previous progress for prestige points")
+
 
 while running:
     
@@ -164,6 +170,8 @@ while running:
                 
     #set currency into motion
     wallet.calculate_cash(building)
+    wallet.calculate_leaves(upgrade,building)
+
 
     #autobuyers
     wallet.autobuy("building1",building,upgrade,"cash_upgrade3")
@@ -202,9 +210,6 @@ while running:
         upgrade.change_building_profit(building,"building5",1.2)
         cash_mult3 = True
     
-    if upgrade.get_cash_upgrade("cash_upgrade9")==True and prestigeLayer <= 1:
-        prestigeLayer = 1
-
     if upgrade.get_prestige_upgrade("prestige_upgrade1")==True and prestige_cash_mult == False:
         upgrade.change_building_profit(building,"building1",2)
         upgrade.change_building_profit(building,"building2",2)
@@ -224,10 +229,17 @@ while running:
         upgrade.change_cash_upgrade_cost("cash_upgrade8",5)
         upgrade_price_mult1=True
 
+    #prestige layer upgrades
+    if upgrade.get_cash_upgrade("cash_upgrade9")==True and prestigeLayer <= 1:
+        prestigeLayer = 1
+    
+    if upgrade.get_prestige_upgrade("prestige_upgrade3") == True and prestigeLayer <=1.1:
+        prestigeLayer = 1.1
+
     #text for all flexible texts i.e those attached to variables
     cash_count = font.render(wallet.get_cash()+"$ " +wallet.get_cash_per_second(building)+ " cash per second(cps)",True,"black")
     
-    prestige_count = font.render(wallet.get_prestige_points() + " + (" + wallet.predict_prestige_profit() + ")",True,"black")
+    prestige_count = font.render(wallet.get_prestige_points() + " + (" + wallet.predict_prestige_profit(upgrade) + ")",True,"black")
 
     #upgrade cost (cash)
     upgrade1_cash_price=upgradeFont.render(upgrade.get_cash_upgrade_cost("cash_upgrade1"),True,"black")
@@ -253,8 +265,6 @@ while running:
     building4_count_text=smallfont.render(building.get_building_count("building4"),True,"black")
     building5_count_text=smallfont.render(building.get_building_count("building5"),True,"black")
 
-    
-
     mouse=pygame.mouse.get_pos()#gets mouse pos
 
     #background for the tree buttons
@@ -266,11 +276,26 @@ while running:
 
         screen.blit(cash_count,(700,100))
 
-        pygame.draw.rect(screen,"darkolivegreen1",[700,300,500,50])#buy buttons
-        pygame.draw.rect(screen,"darkolivegreen1",(700,360,500,50))
-        pygame.draw.rect(screen,"darkolivegreen1",(700,420,500,50))
-        pygame.draw.rect(screen,"darkolivegreen1",(700,480,500,50))
-        pygame.draw.rect(screen,"darkolivegreen1",(700,540,500,50))
+        if 700 <= mouse[0] <=1200 and 300 <= mouse[1]<=350:#buy buttons
+            pygame.draw.rect(screen,"darkolivegreen2",[700,300,500,50])
+        else:
+            pygame.draw.rect(screen,"darkolivegreen1",[700,300,500,50])
+        if 700 <= mouse[0] <=1200 and 360 <= mouse[1]<=410:
+            pygame.draw.rect(screen,"darkolivegreen2",(700,360,500,50))
+        else:
+            pygame.draw.rect(screen,"darkolivegreen1",(700,360,500,50))
+        if 700 <= mouse[0] <=1200 and 420 <= mouse[1]<=470:
+            pygame.draw.rect(screen,"darkolivegreen2",(700,420,500,50))
+        else:
+            pygame.draw.rect(screen,"darkolivegreen1",(700,420,500,50))
+        if 700 <= mouse[0] <=1200 and 480 <= mouse[1]<=530:
+            pygame.draw.rect(screen,"darkolivegreen2",(700,480,500,50))
+        else:
+            pygame.draw.rect(screen,"darkolivegreen1",(700,480,500,50))
+        if 700 <= mouse[0] <=1200 and 540 <= mouse[1]<=590:
+            pygame.draw.rect(screen,"darkolivegreen2",(700,540,500,50))
+        else:
+            pygame.draw.rect(screen,"darkolivegreen1",(700,540,500,50))
 
         pygame.draw.rect(screen,"darkseagreen3",(600,300,90,50))#building count ui
         pygame.draw.rect(screen,"darkseagreen3",(600,360,90,50))
@@ -302,39 +327,39 @@ while running:
         screen.blit(cash_count,(700,100))
 
         #upgrade buttons
-        if upgrade.get_cash_upgrade("cash_upgrade1")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade1")==True or 500 <= mouse[0] <= 650 and 300 <= mouse[1]<=370:
             pygame.draw.rect(screen,"lightblue3",(500,300,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(500,300,150,70))
-        if upgrade.get_cash_upgrade("cash_upgrade2")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade2")==True or 660 <= mouse[0] <= 810 and 300 <= mouse[1]<=370:
             pygame.draw.rect(screen,"lightblue3",(660,300,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(660,300,150,70))
-        if upgrade.get_cash_upgrade("cash_upgrade3")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade3")==True or 820 <= mouse[0] <= 970 and 300 <= mouse[1]<=370:
             pygame.draw.rect(screen,"lightblue3",(820,300,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(820,300,150,70))
-        if upgrade.get_cash_upgrade("cash_upgrade4")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade4")==True or 980 <= mouse[0] <= 1130 and 300 <= mouse[1]<=370:
             pygame.draw.rect(screen,"lightblue3",(980,300,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(980,300,150,70))
-        if upgrade.get_cash_upgrade("cash_upgrade5")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade5")==True or 500 <= mouse[0] <= 650 and 380 <= mouse[1]<=450:
             pygame.draw.rect(screen,"lightblue3",(500,380,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(500,380,150,70))
-        if upgrade.get_cash_upgrade("cash_upgrade6")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade6")==True or 660 <= mouse[0] <= 810 and 380 <= mouse[1]<=450:
             pygame.draw.rect(screen,"lightblue3",(660,380,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(660,380,150,70))
-        if upgrade.get_cash_upgrade("cash_upgrade7")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade7")==True or 820 <= mouse[0] <= 970 and 380 <= mouse[1]<=450:
             pygame.draw.rect(screen,"lightblue3",(820,380,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(820,380,150,70))
-        if upgrade.get_cash_upgrade("cash_upgrade8")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade8")==True or 980 <= mouse[0] <= 1130 and 380 <= mouse[1]<=450:
             pygame.draw.rect(screen,"lightblue3",(980,380,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(980,380,150,70))
-        if upgrade.get_cash_upgrade("cash_upgrade9")==True:
+        if upgrade.get_cash_upgrade("cash_upgrade9")==True or 740 <= mouse[0] <= 890 and 460 <= mouse[1]<=530:
             pygame.draw.rect(screen,"lightblue3",(740,460,150,70))
         else:
             pygame.draw.rect(screen,"lightskyblue2",(740,460,150,70))
@@ -367,14 +392,37 @@ while running:
         pygame.draw.rect(screen,"dodgerblue",[650,50,300,200])#BIG PRESTIGE BUTTON
 
         screen.blit(prestige_count,(650,20))
-
-        pygame.draw.rect(screen,"lightsteelblue3",(500,300,150,70))#upgrade buttons
-        pygame.draw.rect(screen,"lightsteelblue3",(660,300,150,70))
-        pygame.draw.rect(screen,"lightsteelblue3",(820,300,150,70))
-        pygame.draw.rect(screen,"lightsteelblue3",(980,300,150,70))
-        pygame.draw.rect(screen,"lightsteelblue3",(500,380,150,70))
-        pygame.draw.rect(screen,"lightsteelblue3",(660,380,150,70))
-        pygame.draw.rect(screen,"lightsteelblue3",(820,380,150,70))
+        
+        #upgrade buttons
+        if upgrade.get_prestige_upgrade("prestige_upgrade1") == True or 500 <= mouse[0] <= 650 and 300 <= mouse[1]<=370:
+            pygame.draw.rect(screen,"lightsteelblue4",(500,300,150,70))
+        else:
+            pygame.draw.rect(screen,"lightsteelblue3",(500,300,150,70))
+        if upgrade.get_prestige_upgrade("prestige_upgrade2") == True or 660 <= mouse[0] <= 810 and 300 <= mouse[1]<=370:
+            pygame.draw.rect(screen,"lightsteelblue4",(660,300,150,70))
+        else:
+            pygame.draw.rect(screen,"lightsteelblue3",(660,300,150,70))
+        if upgrade.get_prestige_upgrade("prestige_upgrade3") == True or 820 <= mouse[0] <= 970 and 300 <= mouse[1]<=370:
+            pygame.draw.rect(screen,"lightsteelblue4",(820,300,150,70))
+        else:
+            pygame.draw.rect(screen,"lightsteelblue3",(820,300,150,70))
+        if upgrade.get_prestige_upgrade("prestige_upgrade4") == True or 980 <= mouse[0] <= 1130 and 300 <= mouse[1]<=370:
+            pygame.draw.rect(screen,"lightsteelblue4",(980,300,150,70))
+        else:
+            pygame.draw.rect(screen,"lightsteelblue3",(980,300,150,70))
+        if upgrade.get_prestige_upgrade("prestige_upgrade5") == True or 500 <= mouse[0] <= 650 and 380 <= mouse[1]<=450:
+            pygame.draw.rect(screen,"lightsteelblue4",(500,380,150,70))
+        else:
+            pygame.draw.rect(screen,"lightsteelblue3",(500,380,150,70))
+        if upgrade.get_prestige_upgrade("prestige_upgrade6") == True or 660 <= mouse[0] <= 810 and 380 <= mouse[1]<=450:
+            pygame.draw.rect(screen,"lightsteelblue4",(660,380,150,70))
+        else:
+            pygame.draw.rect(screen,"lightsteelblue3",(660,380,150,70))
+        if upgrade.get_prestige_upgrade("prestige_upgrade7") == True or 820 <= mouse[0] <= 970 and 380 <= mouse[1]<=450:
+            pygame.draw.rect(screen,"lightsteelblue4",(820,380,150,70))
+        else:
+            pygame.draw.rect(screen,"lightsteelblue3",(820,380,150,70))
+        
 
         #upgrade text
         screen.blit(upgrade1_presitge,(500,325))
@@ -393,11 +441,6 @@ while running:
         screen.blit(upgrade5_presitge_price,(500,430))
         screen.blit(upgrade6_presitge_price,(660,430))
         screen.blit(upgrade7_presitge_price,(820,430))
-
-
-
-
-
 
     #tree buttons here button formatting should be button first then txt
     if 90 <= mouse[0] <= 150 and 130 <= mouse[1] <= 190: 
@@ -420,7 +463,10 @@ while running:
         screen.blit(caption3,(40,245))
 
     if prestigeLayer >=1.1:
-        pygame.draw.circle(screen,"blue",(170,260),30)
+        if 140 <= mouse[0]<=200 and 230 <= mouse[1]<=290:
+            pygame.draw.circle(screen,"blue",(170,260),30)
+        else:
+            pygame.draw.circle(screen,"blue",(170,260),30)
 
     if prestigeLayer >=1.2:
 
