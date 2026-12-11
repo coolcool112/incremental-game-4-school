@@ -61,10 +61,13 @@ class Wallet:
     def prestige(self,upgrade,buildings):
         if self.cash < 2000000:
             return
+        mult = 1
+        if upgrade.get_prestige_upgrade("prestige_upgrade5") ==True:
+            mult*=2
         money = self.cash
         self.cash = 1
         money -= 2000000
-        self.prestige_points += 1 + round(money/150000)
+        self.prestige_points += 1 + round(money/150000) * mult
         upgrade.reset_cash_upgrades()
         buildings.reset_buildings()
     
@@ -77,22 +80,35 @@ class Wallet:
 
     def buy_prestige_upgrade(self,upgrade,upgrade_buy):
         if upgrade.get_prestige_upgrade(upgrade_buy)==True:
-            print("correctly returned")
             return
         else:
             if self.get_raw_prestige_points() >= upgrade.prestige_upgrade_costs[upgrade_buy]:
                 self.prestige_points -= upgrade.prestige_upgrade_costs[upgrade_buy]
                 upgrade.buy_prestige(upgrade_buy)
-                print("bought upgrade atleast")
                 print(upgrade.get_prestige_upgrade(upgrade_buy))
             else:
                 return
     
-    def predict_prestige_profit(self):
+    def predict_prestige_profit(self,upgrade):
         if self.cash < 2000000:
             return "0"
+        mult = 1
+        if upgrade.get_prestige_upgrade("prestige_upgrade5") ==True:
+            mult*=2
         money = self.cash
         money -= 2000000
         fake_prestige = 0
-        fake_prestige += 1 + round(money/150000)
+        fake_prestige += 1 + round(money/150000)*mult
         return str(fake_prestige)
+    
+    def calculate_leaves(self,upgrades,buildings):
+        mult = 1
+        if upgrades.get_tree_upgrade("tree_upgrade3") == True:
+            mult *= 4
+        if upgrades.get_prestige_upgrade("prestige_upgrade6") == True:
+            mult *=2
+
+        self.leaves += buildings.get_tree("production")*mult
+        
+        if self.leaves >= buildings.get_tree("cap"):
+            self.leaves = buildings.get_tree("cap")
